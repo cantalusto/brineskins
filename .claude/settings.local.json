@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:minecraft.wiki)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:monadical.com)",
+      "WebFetch(domain:www.npmjs.com)",
+      "Bash(dir:*)",
+      "Bash(npx create-next-app:*)",
+      "Bash(npm install:*)",
+      "Bash(npx next build)",
+      "Bash(npm ls:*)"
+    ]
+  }
+}

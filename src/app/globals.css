@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@700;800&display=swap');
+
+:root {
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --background: #05050a;
+  --foreground: #ffffff;
+  --primary: #b066ff;
+  --primary-foreground: #ffffff;
+  --secondary: #1a1a2e;
+  --secondary-foreground: #ffffff;
+  --muted: #121221;
+  --muted-foreground: #8888b0;
+  --accent: #f0abfc;
+  --accent-foreground: #000000;
+  --destructive: #ff4d4d;
+  --border: #1f1f33;
+  --ring: #b066ff;
+  --card: #0a0a15;
+  --card-foreground: #ffffff;
+  --surface: #080810;
+  --glow: #b066ff;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  cursor: crosshair; /* Minecraft feel */
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Global Noise Overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top: -100%;
+  left: -100%;
+  width: 300%;
+  height: 300%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  animation: noise-animate 0.2s infinite steps(2);
+}
+
+@keyframes noise-animate {
+  0% { transform: translate(0, 0); }
+  10% { transform: translate(-1%, -1%); }
+  20% { transform: translate(-2%, 1%); }
+  30% { transform: translate(1%, -2%); }
+  40% { transform: translate(-1%, 3%); }
+  50% { transform: translate(-2%, 1%); }
+  60% { transform: translate(3%, 1%); }
+  70% { transform: translate(2%, 1%); }
+  80% { transform: translate(1%, -2%); }
+  90% { transform: translate(-1%, 1%); }
+  100% { transform: translate(1%, -2%); }
+}
+
+/* Subtle Scanlines */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    rgba(18, 16, 25, 0) 50%,
+    rgba(0, 0, 0, 0.08) 50%
+  ),
+  linear-gradient(
+    90deg,
+    rgba(176, 102, 255, 0.01),
+    rgba(240, 171, 252, 0.005),
+    rgba(51, 235, 203, 0.01)
+  );
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Glassmorphism */
+.glass {
+  background: rgba(10, 10, 21, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+/* Minecraft Text Shadow */
+.mc-shadow {
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.6);
+}
+
+/* Selection */
+::selection {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Pixel-perfect rendering */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--secondary);
+  border-radius: 0px; /* Minecraft is blocky */
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Minecraft Dirt Pattern Background */
+.bg-dirt {
+  background-color: #866043;
+  background-image: 
+    linear-gradient(rgba(0,0,0,0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.1) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* Animated Gradient Background */
+.bg-mesh {
+  background-color: var(--background);
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(176, 102, 255, 0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(240, 171, 252, 0.08) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(176, 102, 255, 0.05) 0px, transparent 50%);
+}
+
+/* Large Heading Style */
+.heading-xl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+/* Checkerboard pattern for transparency - dark */
+.checkerboard {
+  background-image:
+    linear-gradient(45deg, #1a1a2a 25%, transparent 25%),
+    linear-gradient(-45deg, #1a1a2a 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #1a1a2a 75%),
+    linear-gradient(-45deg, transparent 75%, #1a1a2a 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Grid overlay for pixel editor */
+.grid-overlay {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+
+/* Grain overlay */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Dot grid pattern */
+.dot-grid {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Glow effects */
+.glow-sm {
+  box-shadow: 0 0 15px -3px var(--glow);
+}
+.glow-md {
+  box-shadow: 0 0 30px -5px var(--glow);
+}
+.glow-lg {
+  box-shadow: 0 0 60px -10px var(--glow);
+}
+.glow-text {
+  text-shadow: 0 0 40px var(--glow);
+}
+
+/* Pixel border decoration */
+.pixel-border {
+  box-shadow:
+    2px 0 0 0 var(--border),
+    -2px 0 0 0 var(--border),
+    0 2px 0 0 var(--border),
+    0 -2px 0 0 var(--border);
+}
+
+/* Animated gradient border */
+@property --gradient-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.gradient-border {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    var(--gradient-angle),
+    #b066ff,
+    #f0abfc,
+    #b066ff
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: rotate-gradient 4s linear infinite;
+}
+
+@keyframes rotate-gradient {
+  to { --gradient-angle: 360deg; }
+}
+
+/* Stagger animation helpers */
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+.stagger-6 { animation-delay: 0.3s; }
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Sonner toast overrides */
+[data-sonner-toaster] [data-sonner-toast] {
+  --normal-bg: #1a1a2e !important;
+  --normal-border: #2a2a40 !important;
+  --normal-text: #e8e6f0 !important;
+  font-family: var(--font-body) !important;
+}
